@@ -145,6 +145,12 @@ function localizeNode(rule, mode, localAliasMap) {
               throw new Error(`${node.value}() can't be empty`);
             }
 
+            if (node.nodes.length > 1) {
+              throw new Error(
+                `Selector lists are not allowed inside ${node.value}()`
+              );
+            }
+
             if (context.inside) {
               throw new Error(
                 `A ${node.value} is not allowed inside of a ${context.inside}(...)`

@@ -30,6 +30,10 @@ Selectors (mode `local`, by default)::
 ```
 <!-- prettier-ignore-end -->
 
+Use a separate `:global()` or `:local()` for each selector in a list, for
+example `:global(.foo), :global(.bar)`. A selector list directly inside
+either function is not supported.
+
 Declarations (mode `local`, by default):
 
 <!-- prettier-ignore-start -->

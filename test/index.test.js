@@ -624,6 +624,26 @@ const tests = [
     error: /Inconsistent/,
   },
   {
+    name: "reject a selector list inside :global",
+    input: ":global(.foo, .bar) {}",
+    error: /Selector lists are not allowed inside :global\(\)/,
+  },
+  {
+    name: "reject a selector list inside :local in a nested pseudo",
+    input: ":not(:local(.foo,.bar)) {}",
+    error: /Selector lists are not allowed inside :local\(\)/,
+  },
+  {
+    name: "reject a scoped selector list in a scope prelude",
+    input: "@scope (:global(.foo, .bar)) { .item {} }",
+    error: /Selector lists are not allowed inside :global\(\)/,
+  },
+  {
+    name: "allow a selector list inside a native pseudo within :global",
+    input: ":global(:is(.foo, .bar)) {}",
+    expected: ":is(.foo, .bar) {}",
+  },
+  {
     name: "throw on nested :locals",
     input: ":local(:local(.foo)) { a_value: some-value; }",
     error: /is not allowed inside/,
